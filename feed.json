@@ -8,7 +8,7 @@
   "kind": "Double room in shared house",
   "listing_type": "share",
   "room_type": "Double Room",
-  "area": "Clontarf, Co. Dublin",
+  "area": "Clontarf, Dublin 3",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 21:02:06"
  },
@@ -86,7 +86,7 @@
   "kind": "Double room in shared apartment",
   "listing_type": "share",
   "room_type": "Double Room",
-  "area": "Citywest, Co. Dublin",
+  "area": "Citywest, Dublin 24",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 18:32:35"
  },
@@ -112,7 +112,7 @@
   "kind": "1-bed apartment",
   "listing_type": "rent",
   "room_type": "",
-  "area": "Grange Castle, Co. Dublin",
+  "area": "Grange Castle, Dublin 22",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 18:32:35"
  },
@@ -151,7 +151,7 @@
   "kind": "Double room in shared house",
   "listing_type": "share",
   "room_type": "Double Room",
-  "area": "Finglas, Co. Dublin",
+  "area": "Finglas, Dublin 11",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 16:03:40"
  },
@@ -164,7 +164,7 @@
   "kind": "Single room in shared house",
   "listing_type": "share",
   "room_type": "Single Room",
-  "area": "Stepaside, Co. Dublin",
+  "area": "Stepaside, Dublin 18",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 16:03:40"
  },
@@ -177,7 +177,7 @@
   "kind": "Double room in shared house",
   "listing_type": "share",
   "room_type": "Double Room",
-  "area": "Clondalkin, Co. Dublin",
+  "area": "Clondalkin, Dublin 22",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 16:03:40"
  },
@@ -450,7 +450,7 @@
   "kind": "2-bed apartment",
   "listing_type": "rent",
   "room_type": "",
-  "area": "Portmarnock, Co. Dublin",
+  "area": "Portmarnock, Dublin 13",
   "published": "2026-11-23",
   "posted_at": "2026-11-26 11:27:16"
  },
@@ -489,7 +489,7 @@
   "kind": "Single room in shared house",
   "listing_type": "share",
   "room_type": "Single Room",
-  "area": "Artane, Co. Dublin",
+  "area": "Artane, Dublin 5",
   "published": "2026-11-22",
   "posted_at": "2026-11-24 18:02:48"
  },
@@ -502,7 +502,7 @@
   "kind": "Double room in shared house",
   "listing_type": "share",
   "room_type": "Double Room",
-  "area": "Carrickmines, Co. Dublin",
+  "area": "Carrickmines, Dublin 18",
   "published": "2026-11-22",
   "posted_at": "2026-11-24 18:02:48"
  },
@@ -515,7 +515,7 @@
   "kind": "Single room in shared house",
   "listing_type": "share",
   "room_type": "Single Room",
-  "area": "Raheny, Co. Dublin",
+  "area": "Raheny, Dublin 5",
   "published": "2026-11-22",
   "posted_at": "2026-11-24 18:02:48"
  },
@@ -606,7 +606,7 @@
   "kind": "Shared room in shared apartment",
   "listing_type": "share",
   "room_type": "Shared Room",
-  "area": "Leopardstown, Co. Dublin",
+  "area": "Leopardstown, Dublin 18",
   "published": "2026-11-22",
   "posted_at": "2026-11-24 13:03:13"
  },
