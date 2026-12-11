@@ -101,7 +101,7 @@ Only the answers you agree to share appear on Instagram, and we delete everythin
 <a href="../">Back to Dublin Rent Share</a>
 </div>
 </div>
-<script>var M={"photo": "Photo {n}", "remove": "Remove photo {n}", "max1": "You can add 1 photo at most.", "max": "You can add {n} photos at most.", "unreadable": "{n} photo(s) couldn't be read. Try JPEG or PNG.", "min1": "Please add at least 1 photo.", "min": "Please add at least {n} photos.", "tick": "Please tick this.", "fill": "Please fill this in.", "email": "Please enter a valid email address.", "choose": "Please choose one.", "check": "Please check this.", "sending": "Sending…", "send": "Send", "wrong": "Something went wrong. Please try again.", "offline": "Couldn't reach our server. Check your connection and try again; your answers are still here."};
+<script>var M={"photo": "Photo {n}", "remove": "Remove photo {n}", "max1": "You can add 1 photo at most.", "max": "You can add {n} photos at most.", "unreadable": "{n} photo(s) couldn't be read. Try JPEG or PNG.", "min1": "Please add at least 1 photo.", "min": "Please add at least {n} photos.", "tick": "Please tick this.", "pickone": "Please pick at least one.", "fill": "Please fill this in.", "email": "Please enter a valid email address.", "choose": "Please choose one.", "check": "Please check this.", "sending": "Sending…", "send": "Send", "wrong": "Something went wrong. Please try again.", "offline": "Couldn't reach our server. Check your connection and try again; your answers are still here."};
 (function(){
 var form=document.getElementById('f'),err=document.getElementById('err'),btn=form.querySelector('.submit'),
     started=Date.now(),photos={};
@@ -135,7 +135,7 @@ form.addEventListener('submit',function(e){
     if(kind==='control_fileupload'){v=photos[label];var min=+q.dataset.min;
       if(v.length<min){mark(q,min>1?m('min',min):m('min1'));first=first||q}}
     else if(kind==='control_checkbox'){v=[].slice.call(q.querySelectorAll('input:checked')).map(function(i){return i.value});
-      if(req&&!v.length){mark(q,m('tick'));first=first||q}}
+      if(req&&!v.length){mark(q,q.querySelectorAll('input[type=checkbox]').length>1?m('pickone'):m('tick'));first=first||q}}
     else if(kind==='control_radio'||kind==='control_scale'){var c=q.querySelector('input:checked');v=c?c.value:'';
       if(req&&!v){mark(q,m('choose'));first=first||q}}
     else{var el=q.querySelector('input,select,textarea');v=el.value.trim();

@@ -101,7 +101,7 @@ Só as respostas que você aceita compartilhar aparecem no Instagram, e apagamos
 <a href="../">Voltar para o Dublin Rent Share</a>
 </div>
 </div>
-<script>var M={"photo": "Foto {n}", "remove": "Remover foto {n}", "max1": "Você pode adicionar no máximo 1 foto.", "max": "Você pode adicionar no máximo {n} fotos.", "unreadable": "Não foi possível ler {n} foto(s). Tente JPEG ou PNG.", "min1": "Adicione pelo menos 1 foto.", "min": "Adicione pelo menos {n} fotos.", "tick": "Marque esta opção.", "fill": "Preencha este campo.", "email": "Digite um e-mail válido.", "choose": "Escolha uma opção.", "check": "Confira este campo.", "sending": "Enviando…", "send": "Enviar", "wrong": "Algo deu errado. Tente de novo.", "offline": "Não conseguimos falar com o nosso servidor. Confira sua conexão e tente de novo; suas respostas continuam aqui."};
+<script>var M={"photo": "Foto {n}", "remove": "Remover foto {n}", "max1": "Você pode adicionar no máximo 1 foto.", "max": "Você pode adicionar no máximo {n} fotos.", "unreadable": "Não foi possível ler {n} foto(s). Tente JPEG ou PNG.", "min1": "Adicione pelo menos 1 foto.", "min": "Adicione pelo menos {n} fotos.", "tick": "Marque esta opção.", "pickone": "Escolha pelo menos uma opção.", "fill": "Preencha este campo.", "email": "Digite um e-mail válido.", "choose": "Escolha uma opção.", "check": "Confira este campo.", "sending": "Enviando…", "send": "Enviar", "wrong": "Algo deu errado. Tente de novo.", "offline": "Não conseguimos falar com o nosso servidor. Confira sua conexão e tente de novo; suas respostas continuam aqui."};
 (function(){
 var form=document.getElementById('f'),err=document.getElementById('err'),btn=form.querySelector('.submit'),
     started=Date.now(),photos={};
@@ -135,7 +135,7 @@ form.addEventListener('submit',function(e){
     if(kind==='control_fileupload'){v=photos[label];var min=+q.dataset.min;
       if(v.length<min){mark(q,min>1?m('min',min):m('min1'));first=first||q}}
     else if(kind==='control_checkbox'){v=[].slice.call(q.querySelectorAll('input:checked')).map(function(i){return i.value});
-      if(req&&!v.length){mark(q,m('tick'));first=first||q}}
+      if(req&&!v.length){mark(q,q.querySelectorAll('input[type=checkbox]').length>1?m('pickone'):m('tick'));first=first||q}}
     else if(kind==='control_radio'||kind==='control_scale'){var c=q.querySelector('input:checked');v=c?c.value:'';
       if(req&&!v){mark(q,m('choose'));first=first||q}}
     else{var el=q.querySelector('input,select,textarea');v=el.value.trim();

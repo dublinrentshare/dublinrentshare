@@ -101,7 +101,7 @@ Solo las respuestas que aceptas compartir aparecen en Instagram, y borramos todo
 <a href="../">Volver a Dublin Rent Share</a>
 </div>
 </div>
-<script>var M={"photo": "Foto {n}", "remove": "Quitar foto {n}", "max1": "Puedes añadir 1 foto como máximo.", "max": "Puedes añadir {n} fotos como máximo.", "unreadable": "No se pudo leer {n} foto(s). Prueba con JPEG o PNG.", "min1": "Añade al menos 1 foto.", "min": "Añade al menos {n} fotos.", "tick": "Marca esta casilla.", "fill": "Rellena este campo.", "email": "Escribe un email válido.", "choose": "Elige una opción.", "check": "Revisa este campo.", "sending": "Enviando…", "send": "Enviar", "wrong": "Algo salió mal. Inténtalo de nuevo.", "offline": "No pudimos conectar con nuestro servidor. Revisa tu conexión e inténtalo de nuevo; tus respuestas siguen aquí."};
+<script>var M={"photo": "Foto {n}", "remove": "Quitar foto {n}", "max1": "Puedes añadir 1 foto como máximo.", "max": "Puedes añadir {n} fotos como máximo.", "unreadable": "No se pudo leer {n} foto(s). Prueba con JPEG o PNG.", "min1": "Añade al menos 1 foto.", "min": "Añade al menos {n} fotos.", "tick": "Marca esta casilla.", "pickone": "Elige al menos una opción.", "fill": "Rellena este campo.", "email": "Escribe un email válido.", "choose": "Elige una opción.", "check": "Revisa este campo.", "sending": "Enviando…", "send": "Enviar", "wrong": "Algo salió mal. Inténtalo de nuevo.", "offline": "No pudimos conectar con nuestro servidor. Revisa tu conexión e inténtalo de nuevo; tus respuestas siguen aquí."};
 (function(){
 var form=document.getElementById('f'),err=document.getElementById('err'),btn=form.querySelector('.submit'),
     started=Date.now(),photos={};
@@ -135,7 +135,7 @@ form.addEventListener('submit',function(e){
     if(kind==='control_fileupload'){v=photos[label];var min=+q.dataset.min;
       if(v.length<min){mark(q,min>1?m('min',min):m('min1'));first=first||q}}
     else if(kind==='control_checkbox'){v=[].slice.call(q.querySelectorAll('input:checked')).map(function(i){return i.value});
-      if(req&&!v.length){mark(q,m('tick'));first=first||q}}
+      if(req&&!v.length){mark(q,q.querySelectorAll('input[type=checkbox]').length>1?m('pickone'):m('tick'));first=first||q}}
     else if(kind==='control_radio'||kind==='control_scale'){var c=q.querySelector('input:checked');v=c?c.value:'';
       if(req&&!v){mark(q,m('choose'));first=first||q}}
     else{var el=q.querySelector('input,select,textarea');v=el.value.trim();
