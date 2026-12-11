@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Procurando um lugar para morar? · Dublin Rent Share</title>
+<meta name="theme-color" content="#4070C4">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../logo.png">
+<style>
+:root{--blue:#4070C4;--dark:#2D579F;--orange:#F58218;--otext:#FF9A3C;--ink:#13254A;--muted:#53607d;--line:#dbe2ef}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#fff;font-family:'NYT Cheltenham', 'ITC Cheltenham', 'Cheltenham', Georgia, serif;line-height:1.45;background-color:var(--dark);
+  background-image:radial-gradient(900px 520px at 50% -160px,rgba(255,255,255,.22),transparent 70%),
+    linear-gradient(180deg,var(--blue) 0,var(--dark) 900px);background-repeat:no-repeat}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.back{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-size:14.5px;opacity:.9}
+.back img{width:32px;height:32px;border-radius:50%;background:#fff}
+h1{font-size:28px;line-height:1.15;margin:18px 0 6px}
+.lede{margin:0 0 18px;color:rgba(255,255,255,.85)}
+.promise{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:rgba(19,37,74,.35);
+  border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;margin-bottom:16px;color:rgba(255,255,255,.88)}
+.promise b{color:#fff}
+form,.done{background:#fff;color:var(--ink);border-radius:22px;padding:22px 18px;box-shadow:0 14px 34px rgba(10,25,60,.35)}
+.q{border:0;margin:0 0 22px;padding:0;min-width:0}
+.q>label,legend{display:block;font-weight:700;font-size:16px;margin-bottom:6px;padding:0}
+.req{color:#c45a00;margin-left:3px}
+.hint{display:block;font-size:13px;color:var(--muted);margin:-2px 0 8px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#f6f8fc;border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 12px;outline:none;transition:border-color .15s,background .15s}
+textarea{resize:vertical;min-height:96px}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.many{display:grid;grid-template-columns:1fr 1fr}
+@media (max-width:420px){.opts.many{grid-template-columns:1fr}}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;font-size:14.5px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:#f6f8fc;
+  transition:all .12s}
+.opt input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.scale .opt span{width:48px;text-align:center;padding:9px 0}
+.tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;font-weight:400}
+.tick input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.drop{display:block;cursor:pointer;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:16px;color:var(--muted);
+  font-weight:700;background:#f6f8fc}
+.drop:hover{border-color:var(--blue);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px}
+.thumb{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#eef1f7}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(19,37,74,.85);
+  color:#fff;font-size:15px;line-height:24px;cursor:pointer;padding:0}
+.bad{color:#b3261e;font-size:13.5px;margin-top:6px;font-weight:700}
+.q.invalid input,.q.invalid select,.q.invalid textarea,.q.invalid .drop{border-color:#b3261e}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit{width:100%;font:inherit;font-weight:700;font-size:17px;color:var(--ink);background:var(--orange);border:0;border-radius:14px;
+  padding:15px;cursor:pointer;box-shadow:0 8px 20px rgba(245,130,24,.35)}
+.submit[disabled]{opacity:.6;cursor:progress}
+.err{display:none;background:#fdecea;color:#8c1d18;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14.5px}
+.err.on{display:block}
+.small{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}
+.done{text-align:center;padding:34px 22px}
+.done .big{font-size:44px;line-height:1}
+.done h2{margin:10px 0 8px}
+.done a{display:inline-block;margin-top:14px;font-weight:700;color:var(--ink)}
+noscript p{background:#fff;color:var(--ink);border-radius:14px;padding:14px}
+noscript a{color:var(--ink);font-weight:700}
+
+.lang{display:flex;justify-content:flex-end;gap:4px;margin:0 0 6px}
+.lang a{font-size:12.5px;font-weight:700;letter-spacing:.3px;padding:5px 10px;border-radius:99px;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.lang a:hover{background:rgba(255,255,255,.16)}
+.lang a[aria-current]{background:#fff;color:var(--ink);border-color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.top .lang{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="../"><img src="../../logo.png" alt="" width="32" height="32">← Dublin Rent Share</a>
+<nav class="lang" aria-label="Language / Idioma"><a href="../../apply/room_seeker.html" hreflang="en" lang="en" title="English" onclick="try{localStorage.drsLang='en'}catch(e){}">EN</a><a href="../../pt/apply/room_seeker.html" hreflang="pt" lang="pt" title="Português" aria-current="true" onclick="try{localStorage.drsLang='pt'}catch(e){}">PT</a><a href="../../es/apply/room_seeker.html" hreflang="es" lang="es" title="Español" onclick="try{localStorage.drsLang='es'}catch(e){}">ES</a></nav></div>
+<h1>Procurando um lugar para morar?</h1>
+<p class="lede">Diga o que você precisa e onde. Grátis, sempre: nunca pedimos dinheiro.</p>
+<div class="promise"><span aria-hidden="true">🔒</span><span><b>Seu e-mail e telefone nunca são publicados.</b>
+Só as respostas que você aceita compartilhar aparecem no Instagram, e apagamos tudo 90 dias depois do envio (ou antes, se você mandar DM).</span></div>
+<noscript><p>Este formulário precisa de JavaScript para enviar. Ative, ou <a href="https://ig.me/m/dublin_rentshare">Mande DM no Instagram</a>.</p></noscript>
+<form id="f" data-api="https://forms.joshking.online/v1/forms/room_seeker/submit" novalidate>
+<div class="err" id="err" role="alert"></div>
+<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="q" data-label="First name" data-kind="control_textbox"><label for="q0">Primeiro nome<span class="req" aria-hidden="true">*</span></label><input type="text" id="q0" name="q0" maxlength="200" autocomplete="given-name" required></div><div class="q" data-label="Instagram handle" data-kind="control_textbox"><label for="q1">Usuário do Instagram<span class="req" aria-hidden="true">*</span></label><input type="text" id="q1" name="q1" maxlength="200" placeholder="@seuusuario" pattern="@?[A-Za-z0-9._](1, 30)" autocapitalize="none" spellcheck="false" required></div><div class="q" data-label="Email" data-kind="control_email"><label for="q2">E-mail<span class="req" aria-hidden="true">*</span></label><input type="email" id="q2" name="q2" maxlength="254" autocomplete="email" required></div><div class="q" data-label="Phone" data-kind="control_phone"><label for="q3">Telefone</label><input type="tel" id="q3" name="q3" maxlength="30" autocomplete="tel"></div><fieldset class="q" data-label="Who&#x27;s moving?" data-kind="control_radio" data-req="1"><legend>Quem vai se mudar?<span class="req" aria-hidden="true">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="q4" value="Just me" required><span>Só eu</span></label><label class="opt"><input type="radio" name="q4" value="Couple" required><span>Casal</span></label><label class="opt"><input type="radio" name="q4" value="Friends/group" required><span>Amigos/grupo</span></label><label class="opt"><input type="radio" name="q4" value="Family with children" required><span>Família com filhos</span></label></div></fieldset><div class="q" data-label="How many people in total?" data-kind="control_dropdown"><label for="q5">Quantas pessoas no total?<span class="req" aria-hidden="true">*</span></label><select id="q5" name="q5" required><option value="">Escolha…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6+">6+</option></select></div><div class="q" data-label="What do you do? (jobs, courses)" data-kind="control_textbox"><label for="q6">O que vocês fazem? (trabalhos, cursos)<span class="req" aria-hidden="true">*</span></label><input type="text" id="q6" name="q6" maxlength="200" required></div><div class="q" data-label="Your story" data-kind="control_textarea"><label for="q7">Sua história<span class="req" aria-hidden="true">*</span></label><textarea id="q7" name="q7" rows="4" maxlength="2000" required></textarea></div><fieldset class="q" data-label="How long do you need it for?" data-kind="control_radio" data-req="1"><legend>Por quanto tempo você precisa?<span class="req" aria-hidden="true">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="q8" value="Short-term / sublet (under 6 months)" required><span>Curto prazo / sublocação (menos de 6 meses)</span></label><label class="opt"><input type="radio" name="q8" value="6–12 months" required><span>6–12 meses</span></label><label class="opt"><input type="radio" name="q8" value="Long-term" required><span>Longo prazo</span></label><label class="opt"><input type="radio" name="q8" value="Flexible" required><span>Flexível</span></label></div></fieldset><fieldset class="q" data-label="What would work?" data-kind="control_checkbox" data-req="1"><legend>O que funcionaria pra você?<span class="req" aria-hidden="true">*</span></legend><span class="hint">Marque todas as opções que se aplicam</span><div class="opts"><label class="opt"><input type="checkbox" name="q9" value="Room in a shared home"><span>Quarto em casa compartilhada</span></label><label class="opt"><input type="checkbox" name="q9" value="Shared room"><span>Quarto compartilhado</span></label><label class="opt"><input type="checkbox" name="q9" value="Studio"><span>Studio</span></label><label class="opt"><input type="checkbox" name="q9" value="1-bed"><span>1 quarto</span></label><label class="opt"><input type="checkbox" name="q9" value="2-bed"><span>2 quartos</span></label><label class="opt"><input type="checkbox" name="q9" value="3-bed+"><span>3+ quartos</span></label><label class="opt"><input type="checkbox" name="q9" value="House"><span>Casa</span></label></div></fieldset><div class="q" data-label="Max monthly budget (€)" data-kind="control_number"><label for="q10">Orçamento mensal máximo (€)<span class="req" aria-hidden="true">*</span></label><input type="number" id="q10" name="q10" min="0" max="999999" step="1" inputmode="numeric" required></div><fieldset class="q" data-label="Is that budget…" data-kind="control_radio" data-req="1"><legend>Esse orçamento é…<span class="req" aria-hidden="true">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="q11" value="Rent only" required><span>Só aluguel</span></label><label class="opt"><input type="radio" name="q11" value="Rent + bills" required><span>Aluguel + contas</span></label></div></fieldset><fieldset class="q" data-label="Areas you&#x27;d consider" data-kind="control_checkbox" data-req="1"><legend>Áreas que você consideraria<span class="req" aria-hidden="true">*</span></legend><span class="hint">Marque todas as opções que se aplicam</span><div class="opts many"><label class="opt"><input type="checkbox" name="q12" value="D1 – North city centre"><span>D1 – Centro norte</span></label><label class="opt"><input type="checkbox" name="q12" value="D2 – South city centre"><span>D2 – Centro sul</span></label><label class="opt"><input type="checkbox" name="q12" value="D3 – Clontarf / Fairview"><span>D3 – Clontarf / Fairview</span></label><label class="opt"><input type="checkbox" name="q12" value="D4 – Ballsbridge / Sandymount"><span>D4 – Ballsbridge / Sandymount</span></label><label class="opt"><input type="checkbox" name="q12" value="D5 – Raheny / Artane"><span>D5 – Raheny / Artane</span></label><label class="opt"><input type="checkbox" name="q12" value="D6 – Rathmines / Ranelagh"><span>D6 – Rathmines / Ranelagh</span></label><label class="opt"><input type="checkbox" name="q12" value="D6W – Terenure / Kimmage"><span>D6W – Terenure / Kimmage</span></label><label class="opt"><input type="checkbox" name="q12" value="D7 – Stoneybatter / Phibsborough"><span>D7 – Stoneybatter / Phibsborough</span></label><label class="opt"><input type="checkbox" name="q12" value="D8 – Liberties / Portobello"><span>D8 – Liberties / Portobello</span></label><label class="opt"><input type="checkbox" name="q12" value="D9 – Drumcondra / Glasnevin"><span>D9 – Drumcondra / Glasnevin</span></label><label class="opt"><input type="checkbox" name="q12" value="D10 – Ballyfermot"><span>D10 – Ballyfermot</span></label><label class="opt"><input type="checkbox" name="q12" value="D11 – Finglas"><span>D11 – Finglas</span></label><label class="opt"><input type="checkbox" name="q12" value="D12 – Crumlin / Drimnagh"><span>D12 – Crumlin / Drimnagh</span></label><label class="opt"><input type="checkbox" name="q12" value="D13 – Howth / Donaghmede"><span>D13 – Howth / Donaghmede</span></label><label class="opt"><input type="checkbox" name="q12" value="D14 – Dundrum / Churchtown"><span>D14 – Dundrum / Churchtown</span></label><label class="opt"><input type="checkbox" name="q12" value="D15 – Blanchardstown / Castleknock"><span>D15 – Blanchardstown / Castleknock</span></label><label class="opt"><input type="checkbox" name="q12" value="D16 – Ballinteer / Knocklyon"><span>D16 – Ballinteer / Knocklyon</span></label><label class="opt"><input type="checkbox" name="q12" value="D17 – Coolock / Darndale"><span>D17 – Coolock / Darndale</span></label><label class="opt"><input type="checkbox" name="q12" value="D18 – Sandyford / Foxrock"><span>D18 – Sandyford / Foxrock</span></label><label class="opt"><input type="checkbox" name="q12" value="D20 – Palmerstown / Chapelizod"><span>D20 – Palmerstown / Chapelizod</span></label><label class="opt"><input type="checkbox" name="q12" value="D22 – Clondalkin"><span>D22 – Clondalkin</span></label><label class="opt"><input type="checkbox" name="q12" value="D24 – Tallaght / Citywest"><span>D24 – Tallaght / Citywest</span></label><label class="opt"><input type="checkbox" name="q12" value="Lucan"><span>Lucan</span></label><label class="opt"><input type="checkbox" name="q12" value="Saggart / Rathcoole"><span>Saggart / Rathcoole</span></label><label class="opt"><input type="checkbox" name="q12" value="Swords"><span>Swords</span></label><label class="opt"><input type="checkbox" name="q12" value="Malahide / Donabate"><span>Malahide / Donabate</span></label><label class="opt"><input type="checkbox" name="q12" value="Rush / Lusk"><span>Rush / Lusk</span></label><label class="opt"><input type="checkbox" name="q12" value="Skerries"><span>Skerries</span></label><label class="opt"><input type="checkbox" name="q12" value="Balbriggan"><span>Balbriggan</span></label><label class="opt"><input type="checkbox" name="q12" value="Blackrock / Stillorgan"><span>Blackrock / Stillorgan</span></label><label class="opt"><input type="checkbox" name="q12" value="Dún Laoghaire"><span>Dún Laoghaire</span></label><label class="opt"><input type="checkbox" name="q12" value="Dalkey / Killiney"><span>Dalkey / Killiney</span></label><label class="opt"><input type="checkbox" name="q12" value="Commuter belt (Maynooth, Bray, Naas, Ashbourne…)"><span>Arredores de Dublin (Maynooth, Bray, Naas, Ashbourne…)</span></label><label class="opt"><input type="checkbox" name="q12" value="On the Luas Red line"><span>Na linha vermelha do Luas</span></label><label class="opt"><input type="checkbox" name="q12" value="On the Luas Green line"><span>Na linha verde do Luas</span></label><label class="opt"><input type="checkbox" name="q12" value="On the DART"><span>Na linha do DART</span></label><label class="opt"><input type="checkbox" name="q12" value="Flexible – anywhere in Dublin"><span>Flexível – qualquer lugar em Dublin</span></label></div></fieldset><div class="q" data-label="Move in by" data-kind="control_datetime"><label for="q13">Mudar até<span class="req" aria-hidden="true">*</span></label><input type="date" id="q13" name="q13" required></div><div class="q" data-label="Need it until" data-kind="control_datetime"><label for="q14">Preciso até</label><input type="date" id="q14" name="q14"></div><fieldset class="q" data-label="How urgent is it?" data-kind="control_radio" data-req="1"><legend>Qual a urgência?<span class="req" aria-hidden="true">*</span></legend><div class="opts"><label class="opt"><input type="radio" name="q15" value="Flexible" required><span>Flexível</span></label><label class="opt"><input type="radio" name="q15" value="Within a month" required><span>Em até um mês</span></label><label class="opt"><input type="radio" name="q15" value="Within 2 weeks" required><span>Em até 2 semanas</span></label><label class="opt"><input type="radio" name="q15" value="Urgent (losing my home soon)" required><span>Urgente (vou perder minha casa em breve)</span></label></div></fieldset><div class="q" data-label="Pets" data-kind="control_textbox"><label for="q16">Pets</label><input type="text" id="q16" name="q16" maxlength="200"></div><div class="q" data-label="Accessibility needs" data-kind="control_textbox"><label for="q17">Necessidades de acessibilidade</label><input type="text" id="q17" name="q17" maxlength="200"></div><fieldset class="q" data-label="What can you offer a landlord?" data-kind="control_checkbox" data-req="0"><legend>O que você pode oferecer a um proprietário?</legend><span class="hint">Marque todas as opções que se aplicam</span><div class="opts"><label class="opt"><input type="checkbox" name="q18" value="Landlord references"><span>Referências de proprietários</span></label><label class="opt"><input type="checkbox" name="q18" value="Employer letter"><span>Carta do empregador</span></label><label class="opt"><input type="checkbox" name="q18" value="Proof of income"><span>Comprovante de renda</span></label><label class="opt"><input type="checkbox" name="q18" value="Deposit ready"><span>Depósito disponível</span></label><label class="opt"><input type="checkbox" name="q18" value="Long-term commitment"><span>Compromisso de longo prazo</span></label><label class="opt"><input type="checkbox" name="q18" value="HAP/RAS approved"><span>Aprovado(a) no HAP/RAS</span></label></div></fieldset><div class="q" data-label="Photo of you for the post (Optional)" data-kind="control_fileupload" data-min="0" data-max="1"><label for="q19">Foto sua para o post (opcional)</label><span class="hint">Até 1 foto. JPEG ou PNG; reduzimos as fotos e removemos os dados de localização antes de enviar.</span><label class="drop"><input type="file" id="q19" accept="image/jpeg,image/png,image/webp,image/heic"><span>Escolher foto</span></label><div class="thumbs" aria-live="polite"></div></div><div class="q" data-label="I&#x27;m 18 or older" data-kind="control_checkbox" data-req="1"><label class="tick"><input type="checkbox" name="q20" value="I&#x27;m 18 or older" required><span>Tenho 18 anos ou mais<span class="req" aria-hidden="true">*</span></span></label></div><div class="q" data-label="I agree to my answers (except email and phone) being posted publicly on Instagram. I can ask for removal at any time by DM." data-kind="control_checkbox" data-req="1"><label class="tick"><input type="checkbox" name="q21" value="I agree" required><span>Concordo que minhas respostas (exceto e-mail e telefone) sejam publicadas no Instagram. Posso pedir a remoção a qualquer momento por DM.<span class="req" aria-hidden="true">*</span></span></label></div><div class="q" data-label="I agree to the page rules: no discriminatory requirements, no scams, be respectful in DMs" data-kind="control_checkbox" data-req="1"><label class="tick"><input type="checkbox" name="q22" value="I agree" required><span>Concordo com as regras da página: nada de requisitos discriminatórios, nada de golpes, respeito nas DMs<span class="req" aria-hidden="true">*</span></span></label></div>
+<button class="submit" type="submit">Enviar</button>
+<p class="small">Campos marcados com <span class="req">*</span> são obrigatórios.</p>
+</form>
+<div class="done" id="done" hidden role="status">
+<div class="big" aria-hidden="true">✓</div>
+<h2>Valeu, recebemos!</h2>
+<p>Verificamos cada envio antes de postar, normalmente em um ou dois dias. Quem tiver um quarto vai te mandar DM no Instagram.</p>
+<p>Fique de olho nas DMs de @dublin_rentshare. Nunca pedimos dinheiro nem dados bancários.</p>
+<a href="../">Voltar para o Dublin Rent Share</a>
+</div>
+</div>
+<script>var M={"photo": "Foto {n}", "remove": "Remover foto {n}", "max1": "Você pode adicionar no máximo 1 foto.", "max": "Você pode adicionar no máximo {n} fotos.", "unreadable": "Não foi possível ler {n} foto(s). Tente JPEG ou PNG.", "min1": "Adicione pelo menos 1 foto.", "min": "Adicione pelo menos {n} fotos.", "tick": "Marque esta opção.", "fill": "Preencha este campo.", "email": "Digite um e-mail válido.", "choose": "Escolha uma opção.", "check": "Confira este campo.", "sending": "Enviando…", "send": "Enviar", "wrong": "Algo deu errado. Tente de novo.", "offline": "Não conseguimos falar com o nosso servidor. Confira sua conexão e tente de novo; suas respostas continuam aqui."};
+(function(){
+var form=document.getElementById('f'),err=document.getElementById('err'),btn=form.querySelector('.submit'),
+    started=Date.now(),photos={};
+function m(k,n){return (M[k]||k).replace('{n}',n)}
+function fail(msg){err.textContent=msg;err.classList.add('on');err.scrollIntoView({behavior:'smooth',block:'center'})}
+function mark(q,msg){q.classList.add('invalid');var b=q.querySelector('.bad');if(!b){b=document.createElement('div');b.className='bad';q.appendChild(b)}b.textContent=msg}
+function clear(q){q.classList.remove('invalid');var b=q.querySelector('.bad');if(b)b.remove()}
+function shrink(file){return new Promise(function(ok,no){var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){var s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',0.82))};
+  img.onerror=function(){URL.revokeObjectURL(url);no(new Error('bad'))};img.src=url})}
+form.querySelectorAll('.q[data-kind=control_fileupload]').forEach(function(q){
+  var input=q.querySelector('input[type=file]'),box=q.querySelector('.thumbs'),max=+q.dataset.max,label=q.dataset.label;
+  photos[label]=[];
+  function draw(){box.innerHTML='';photos[label].forEach(function(src,i){var d=document.createElement('div');d.className='thumb';
+    var im=document.createElement('img');im.src=src;im.alt=m('photo',i+1);var x=document.createElement('button');x.type='button';
+    x.setAttribute('aria-label',m('remove',i+1));x.textContent='×';x.onclick=function(){photos[label].splice(i,1);draw()};
+    d.appendChild(im);d.appendChild(x);box.appendChild(d)})}
+  input.addEventListener('change',function(){clear(q);var files=[].slice.call(input.files),room=max-photos[label].length;
+    if(files.length>room){mark(q,max>1?m('max',max):m('max1'));files=files.slice(0,Math.max(room,0))}
+    Promise.all(files.map(function(f){return shrink(f).catch(function(){return null})})).then(function(out){
+      var skipped=out.filter(function(x){return !x}).length;
+      photos[label]=photos[label].concat(out.filter(Boolean)).slice(0,max);draw();input.value='';
+      if(skipped)mark(q,m('unreadable',skipped))})})});
+form.addEventListener('input',function(e){var q=e.target.closest('.q');if(q)clear(q)});
+form.addEventListener('submit',function(e){
+  e.preventDefault();err.classList.remove('on');var answers={},first=null;
+  form.querySelectorAll('.q').forEach(function(q){
+    var label=q.dataset.label,kind=q.dataset.kind,req=q.dataset.req==='1',v;clear(q);
+    if(kind==='control_fileupload'){v=photos[label];var min=+q.dataset.min;
+      if(v.length<min){mark(q,min>1?m('min',min):m('min1'));first=first||q}}
+    else if(kind==='control_checkbox'){v=[].slice.call(q.querySelectorAll('input:checked')).map(function(i){return i.value});
+      if(req&&!v.length){mark(q,m('tick'));first=first||q}}
+    else if(kind==='control_radio'||kind==='control_scale'){var c=q.querySelector('input:checked');v=c?c.value:'';
+      if(req&&!v){mark(q,m('choose'));first=first||q}}
+    else{var el=q.querySelector('input,select,textarea');v=el.value.trim();
+      if(!el.checkValidity()){mark(q,el.validity.valueMissing?m('fill'):el.validity.typeMismatch?m('email'):m('check'));first=first||q}}
+    answers[label]=v});
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return}
+  btn.disabled=true;btn.textContent=m('sending');
+  fetch(form.dataset.api,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({answers:answers,website:form.website.value,elapsed_ms:Date.now()-started})})
+  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
+  .then(function(res){if(res.ok&&res.j.ok){form.hidden=true;document.getElementById('done').hidden=false;
+      document.querySelector('.promise').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
+    else{fail(res.j.error||m('wrong'))}})
+  .catch(function(){fail(m('offline'))})
+  .then(function(){btn.disabled=false;btn.textContent=m('send')})});
+})();
+</script>
+</body>
+</html>
