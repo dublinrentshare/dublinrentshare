@@ -203,7 +203,7 @@ form.addEventListener('submit',function(e){
   fetch(form.dataset.api,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({answers:answers,website:form.website.value,elapsed_ms:Date.now()-started})})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
-  .then(function(res){if(res.ok&&res.j.ok){form.hidden=true;document.getElementById('done').hidden=false;
+  .then(function(res){if(res.ok&&res.j.ok){if(window.drsCount)drsCount('form_submit');form.hidden=true;document.getElementById('done').hidden=false;
       document.querySelector('.promise').hidden=true;window.scrollTo({top:0,behavior:'smooth'})}
     else{fail(res.j.error||m('wrong'))}})
   .catch(function(){fail(m('offline'))})
@@ -239,5 +239,6 @@ document.querySelectorAll('.amap').forEach(function(box){
     box.querySelectorAll('.atabs button').forEach(function(x){x.classList.toggle('on',x===b)});view(b.dataset.view)})});
   window.addEventListener('resize',scale);scale();sync()});
 </script>
+
 </body>
 </html>
